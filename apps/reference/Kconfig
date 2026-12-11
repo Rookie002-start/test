@@ -1,0 +1,24 @@
+mainmenu "NewFrameWork reference application"
+
+source "Kconfig.zephyr"
+
+config REFERENCE_SAMPLE_PERIOD_MS
+	int "Simulated sampling period in milliseconds"
+	range 1 2147483647
+	default 100
+
+config REFERENCE_CHECK_PERIOD_MS
+	int "Application check period in milliseconds"
+	range 1 2147483647
+	default 50
+
+config REFERENCE_SAMPLE_MAX_AGE_MS
+	int "Maximum sample age in milliseconds"
+	range 1 2147483647
+	default 300
+
+config REFERENCE_SIM_INJECT_STALL
+	bool "Inject one simulated sampling stall"
+	depends on BOARD_NATIVE_SIM
+	help
+	  Pause the sampling thread for 450 ms after its third sample.

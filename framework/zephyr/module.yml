@@ -1,0 +1,4 @@
+name: new_framework
+build:
+  cmake: zephyr
+  kconfig: zephyr/Kconfig

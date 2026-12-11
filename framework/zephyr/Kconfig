@@ -1,0 +1,19 @@
+config NEW_FRAMEWORK_DIAGNOSTICS
+	bool "NewFrameWork startup diagnostics"
+	depends on PRINTK
+	help
+	  Register an optional node that prints a message when the framework
+	  node manager starts it.
+
+config NEW_FRAMEWORK_SAMPLE_CHANNEL
+	bool "NewFrameWork latest sample channel"
+	depends on MULTITHREADING
+	select ZBUS
+	help
+	  Enable the local channel for publishing and reading the latest sample.
+
+config NEW_FRAMEWORK_PERIODIC
+	bool "NewFrameWork periodic execution"
+	depends on MULTITHREADING && SYS_CLOCK_EXISTS && TIMEOUT_64BIT
+	help
+	  Compute absolute release deadlines and count skipped releases.
