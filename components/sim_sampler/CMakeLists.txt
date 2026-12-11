@@ -1,1 +1,1 @@
-target_sources(app PRIVATE sim_sampler.c)
+target_sources(app PRIVATE sim_sampler.cpp)

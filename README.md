@@ -1,6 +1,8 @@
-# NewFrameWork
+# NodeFlow
 
-独立的 Zephyr 工程。第一阶段的设计和验收标准见 [架构方案](docs/phase-1-architecture.md)。
+基于 Zephyr 的独立 C++20 节点框架。第一阶段的设计和验收标准见 [架构方案](docs/phase-1-architecture.md)。
+
+框架接口位于 `nodeflow` 命名空间。节点、样本通道和周期执行分别由 `node.hpp`、`sample.hpp` 和 `periodic.hpp` 提供。
 
 STM32F103C8T6 的构建、SWD 烧录和串口验收见 [实板冒烟验证](docs/stm32f103c8t6-smoke.md)。
 
@@ -27,7 +29,7 @@ cmake --build build/native_sim-diagnostics
 ./build/native_sim-diagnostics/zephyr/zephyr.exe -stop_at=0.1
 ```
 
-开启后，`main()` 调用节点管理器，诊断节点会在应用启动消息之前打印 `NewFrameWork startup diagnostics enabled`。节点按 `order` 从小到大执行，同序号按节点 ID 排序。管理器完成所有初始化之后才启动节点。
+开启后，`main()` 调用节点管理器，诊断节点会在应用启动消息之前打印 `NewFrameWork startup diagnostics enabled`。链接器按注册宏中的十进制 `order` 排序，范围为 0 到 65535。同序号按节点 ID 排序。管理器完成所有初始化之后才启动节点。
 
 ## 验证节点启动和故障清理
 
